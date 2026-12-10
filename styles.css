@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-accent: 'Quicksand', sans-serif;
+  
+  --color-bg: #FFF7F9;
+  --color-card: #FFFFFF;
+  --color-pink-soft: #FDE8EF;
+  --color-pink-light: #FBCFE8;
+  --color-pink-mid: #F472B6;
+  --color-rose-deep: #BE185D;
+  --color-rose-dark: #831843;
+  --color-cta: #E11D48;
+  --color-cta-hover: #BE185D;
+  --color-text-main: #372830;
+  --color-text-muted: #735F68;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* Custom Soft Shadows */
+.shadow-soft {
+  box-shadow: 0 10px 30px -8px rgba(244, 114, 182, 0.18), 0 4px 12px -2px rgba(225, 29, 72, 0.06);
+}
+
+.shadow-card {
+  box-shadow: 0 6px 20px -4px rgba(131, 24, 67, 0.08);
+}
+
+.shadow-floating {
+  box-shadow: 0 -8px 30px -4px rgba(190, 24, 93, 0.2);
+}
+
+/* Glassmorphism */
+.glass-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-badge {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+/* Best Seller Ribbon */
+.badge-bestseller {
+  background: linear-gradient(135deg, #FF6B8B 0%, #E11D48 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF1F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #F472B6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E11D48;
+}
+
+/* Floating animation */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float {
+  animation: softFloat 3.5s ease-in-out infinite;
+}
+
+/* Pulse Glow for Cart */
+@keyframes cartPulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+  }
+  50% {
+    box-shadow: 0 12px 32px rgba(225, 29, 72, 0.55);
+  }
+}
+
+.pulse-cart {
+  animation: cartPulse 2.8s infinite;
+}
+
+/* Recipe / Receipt styling for modal */
+.receipt-paper {
+  background: #FFFFFF;
+  position: relative;
+  background-image: radial-gradient(#FDE8EF 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+.receipt-zigzag {
+  background: radial-gradient(circle, transparent, transparent 50%, #ffffff 50%, #ffffff 100% );
+  background-size: 16px 16px;
+}
+
+/* Printable style */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableReceipt, #printableReceipt * {
+    visibility: visible;
+  }
+  #printableReceipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sweet 'n Sum — Choose to be Happy Choose Sweet 'n Sum | Home Cafe Plamongan Indah</title>
+  
+  <!-- Meta Security & SEO -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com https://images.unsplash.com https://api.qrserver.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; img-src 'self' data: https://images.unsplash.com https://api.qrserver.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Sweet 'n Sum Home Cafe di Plamongan Indah Semarang. Choose to be Happy Choose Sweet 'n Sum. Nikmati Dimsum Goreng Keju Lumer, Pisang Bolen Coklat Keju, Es Jeruk Peras, Reading & Playing Corner ramah anak, dan promo sarapan hemat.">
+  <meta name="theme-color" content="#FDE8EF">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#FFF5F8',
+              100: '#FDE8EF',
+              200: '#FBCFE8',
+              300: '#F472B6',
+              400: '#FB7185',
+              500: '#E11D48',
+              600: '#BE185D',
+              700: '#9F1239',
+              800: '#831843',
+              900: '#500724',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#FFF7F9] text-gray-800 antialiased selection:bg-rose-200 selection:text-rose-900 pb-28 md:pb-16">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- TOP STATUS & ANNOUNCEMENT BAR -->
+  <div class="bg-gradient-to-r from-rose-100 via-pink-100 to-rose-100 border-b border-pink-200 text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Store Status -->
+      <div id="storeStatusBadge" class="flex items-center gap-2 text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-bold text-emerald-800">Buka Hari Ini: 9 AM - 9 PM</span>
+        <span class="text-gray-400">|</span>
+        <span class="text-gray-600 font-medium">📍 Plamongan Indah, Semarang</span>
+      </div>
+
+      <!-- Quick Delivery Shortcut -->
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline text-gray-500 text-[11px]">Layanan Pesan-Antar Online:</span>
+        <button 
+          onclick="openShopeeFoodModal()" 
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EE4D2D] hover:bg-[#d73f21] text-white font-bold text-[11px] shadow-sm hover:shadow transition"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.5 4.5h-15a2 2 0 00-2 2v11a2 2 0 002 2h15a2 2 0 002-2v-11a2 2 0 00-2-2zm-7.5 12a4 4 0 110-8 4 4 0 010 8z"/></svg>
+          <span>Pesan via ShopeeFood</span>
+          <span class="text-[10px]">↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 glass-header border-b border-pink-100/80 shadow-xs transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      
+      <!-- Logo & Brand Name -->
+      <a href="#katalog" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-rose-500 to-pink-400 flex items-center justify-center text-white shadow-md shadow-rose-200 group-hover:scale-105 transition-transform">
+          <span class="font-heading text-xl sm:text-2xl font-bold italic">S</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-heading text-xl sm:text-2xl font-bold tracking-tight text-gray-900 group-hover:text-rose-600 transition-colors">
+              Sweet 'n Sum
+            </h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-pink-100 text-rose-700 font-bold hidden sm:inline-block">Home Cafe</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-rose-500 font-semibold tracking-wide">
+            Choose to be Happy Choose Sweet 'n Sum
+          </p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-600">
+        <a href="#katalog" class="hover:text-rose-600 transition">Katalog Menu</a>
+        <a href="#promo" class="hover:text-rose-600 transition flex items-center gap-1">
+          <span>Promo Spesial</span>
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        </a>
+        <a href="#fasilitas" class="hover:text-rose-600 transition">Fasilitas Cafe</a>
+        <a href="#event" class="hover:text-rose-600 transition text-rose-600">Event Anak 🍩</a>
+        <a href="#testimoni" class="hover:text-rose-600 transition">Testimoni</a>
+        <a href="#lokasi" class="hover:text-rose-600 transition">Lokasi</a>
+      </nav>
+
+      <!-- Cart Button & Staff Portal & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <!-- Staff Portal (Admin & Kasir) Button -->
+        <button 
+          onclick="openStaffPortal()" 
+          id="btnStaffPortal"
+          class="relative px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-rose-200 transition active:scale-95 cursor-pointer"
+          title="Login Akun Admin & Kasir"
+        >
+          <span class="text-sm">🔐</span>
+          <span class="font-bold text-xs">Portal Staf</span>
+        </button>
+
+        <button 
+          onclick="openCartDrawer()" 
+          class="relative p-2.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-pink-50 border border-pink-200 text-rose-600 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition active:scale-95"
+          title="Buka Keranjang"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Keranjang Kasir</span>
+          <span id="cartTotalBadge" class="hidden w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button 
+          onclick="toggleMobileMenu()" 
+          class="md:hidden p-2.5 rounded-full bg-white hover:bg-pink-50 border border-pink-200 text-gray-700 transition active:scale-95"
+          title="Menu Navigasi"
+          aria-label="Menu Navigasi"
+        >
+          <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobileNavMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-pink-100 px-4 py-3 space-y-2 text-xs font-semibold text-gray-700 shadow-md">
+      <a href="javascript:void(0)" onclick="toggleMobileMenu(); openStaffPortal();" class="block py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold transition flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>🔐</span> <span>Portal Login (Admin & Kasir)</span>
+        </div>
+        <span id="mobileStaffTag" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-200 text-rose-800 font-semibold">Staf</span>
+      </a>
+      <a href="#katalog" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-pink-50 hover:text-rose-600 transition flex items-center gap-2">
+        <span>🍽️</span> <span>Katalog Menu & Best Seller</span>
+      </a>
+      <a href="#promo" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-pink-50 hover:text-rose-600 transition flex items-center gap-2">
+        <span>🎁</span> <span>3 Skema Promo Spesial</span>
+      </a>
+      <a href="#fasilitas" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-pink-50 hover:text-rose-600 transition flex items-center gap-2">
+        <span>🏡</span> <span>Reading & Playing Corner</span>
+      </a>
+      <a href="#event" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-pink-50 text-rose-600 font-bold transition flex items-center gap-2">
+        <span>🍩</span> <span>Event Decorating Donut (TK & SD)</span>
+      </a>
+      <a href="#testimoni" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-pink-50 hover:text-rose-600 transition flex items-center gap-2">
+        <span>💬</span> <span>Testimoni Pelanggan</span>
+      </a>
+      <a href="#lokasi" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-pink-50 hover:text-rose-600 transition flex items-center gap-2">
+        <span>📍</span> <span>Lokasi Cafe & Kasir</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO / BRAND IDENTITY BANNER -->
+  <section class="relative overflow-hidden pt-6 pb-4 sm:py-8 bg-gradient-to-b from-[#FFF5F8] to-[#FFF7F9]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Text intro -->
+        <div class="lg:col-span-7 space-y-3 sm:space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-100 text-rose-700 text-xs font-bold tracking-wide">
+            <span>🌸</span>
+            <span>Konsep Home Cafe Ramah Keluarga di Plamongan Indah</span>
+          </div>
+
+          <h2 class="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+            Choose to be Happy, <br><span class="text-rose-600 italic">Choose Sweet 'n Sum</span>
+          </h2>
+
+          <p class="text-xs sm:text-base text-gray-600 leading-relaxed max-w-xl">
+            Nikmati kelezatan dimsum gurih kukus & goreng renyah, pastry pisang bolen lezat, es krim gabin legendaris, serta es jeruk peras segar dalam suasana cafe rumahan yang teduh, nyaman, dan ramah anak.
+          </p>
+
+          <!-- Quick badges -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-1 text-xs">
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-gray-700 font-semibold shadow-xs flex items-center gap-1.5">
+              <span>🧀</span> Dimsum Keju Lumer
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-gray-700 font-semibold shadow-xs flex items-center gap-1.5">
+              <span>🍌</span> Bolen Coklat Keju
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-gray-700 font-semibold shadow-xs flex items-center gap-1.5">
+              <span>🍊</span> Es Jeruk Peras Asli
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-gray-700 font-semibold shadow-xs flex items-center gap-1.5">
+              <span>🧸</span> Reading & Playing Corner
+            </span>
+          </div>
+
+          <!-- Hybrid Ordering Highlights -->
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="#katalog" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+              <span>Lihat & Pesan Menu</span>
+              <span>↓</span>
+            </a>
+            <button onclick="openShopeeFoodModal()" class="px-5 py-2.5 rounded-full bg-white hover:bg-orange-50 border border-orange-200 text-[#EE4D2D] font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5">
+              <span>🛵 Pesan Delivery Online</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured High-Res Showcase Card (Above the Fold) -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white p-3 sm:p-4 rounded-3xl border border-pink-200 shadow-soft">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-pink-100">
+              <img 
+                src="images/dimsum-keju.jpg" 
+                alt="Dimsum Goreng Keju Lumer Sweet n Sum" 
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+              
+              <div class="absolute top-3 left-3">
+                <span class="badge-bestseller text-xs px-3 py-1 rounded-full flex items-center gap-1">
+                  <span>⭐</span> TOP FAVORITE OF THE MONTH
+                </span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 text-white">
+                <p class="text-[11px] text-pink-200 uppercase font-bold tracking-wider">Wajib Dicoba</p>
+                <h4 class="text-base sm:text-lg font-bold leading-tight">Dimsum Goreng Keju Lumer</h4>
+                <p class="text-xs text-pink-100">Crunchy di luar, keju mozzarella meleleh di dalam • Rp 22.000</p>
+              </div>
+            </div>
+
+            <!-- Mini banner promo under showcase -->
+            <div class="mt-3 p-3 rounded-2xl bg-pink-50 border border-pink-100 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🎁</span>
+                <div>
+                  <span class="font-bold text-rose-800 block">Dine-in Spesial Es Krim Gabin</span>
+                  <span class="text-gray-500 text-[11px]">Free 1 Donat Manis khusus makan di tempat!</span>
+                </div>
+              </div>
+              <button onclick="filterCategory('drinks')" class="text-rose-600 font-bold hover:underline text-[11px]">Lihat Menu</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION: KATALOG MENU (ABOVE THE FOLD PRIORITY) -->
+  <section id="katalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    
+    <!-- Section Header & Filter Navigation -->
+    <div class="space-y-4 mb-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 uppercase tracking-wider mb-1">
+            <span>🍽️</span> KATALOG DIGITAL RESMI
+          </div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900">
+            Daftar Menu & Best Seller
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500">
+            Pilih menu favorit Anda di bawah ini, sesuaikan porsi & tunjukkan ringkasan ke kasir saat memesan.
+          </p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-72">
+          <input 
+            type="text" 
+            id="searchInput"
+            placeholder="Cari menu (keju, mentai, bolen, jeruk)..."
+            class="w-full pl-9 pr-4 py-2.5 rounded-full bg-white border border-pink-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-transparent shadow-xs transition"
+          />
+          <svg class="w-4 h-4 text-gray-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Quick 3 Main Filter Tabs + Promo & All -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <button 
+          onclick="filterCategory('all')" 
+          data-cat="all"
+          class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-rose-600 text-white shadow-md transition-all scale-105 whitespace-nowrap"
+        >
+          ✨ Semua Menu
+        </button>
+
+        <button 
+          onclick="filterCategory('dimsum')" 
+          data-cat="dimsum"
+          class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-gray-700 border border-pink-100 hover:bg-pink-50 transition-all whitespace-nowrap flex items-center gap-1.5"
+        >
+          <span>🥟</span> Dimsum
+        </button>
+
+        <button 
+          onclick="filterCategory('dessert')" 
+          data-cat="dessert"
+          class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-gray-700 border border-pink-100 hover:bg-pink-50 transition-all whitespace-nowrap flex items-center gap-1.5"
+        >
+          <span>🧁</span> Dessert & Pastry
+        </button>
+
+        <button 
+          onclick="filterCategory('drinks')" 
+          data-cat="drinks"
+          class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-gray-700 border border-pink-100 hover:bg-pink-50 transition-all whitespace-nowrap flex items-center gap-1.5"
+        >
+          <span>🍹</span> Drinks
+        </button>
+
+        <button 
+          onclick="filterCategory('promo')" 
+          data-cat="promo"
+          class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-all whitespace-nowrap flex items-center gap-1.5"
+        >
+          <span>⚡</span> Paket Promo Sarapan
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Grid Container (Rendered by JS, Best Sellers strictly on top) -->
+    <div id="catalogContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      <!-- Injected via app.js -->
+    </div>
+
+  </section>
+
+  <!-- SECTION: PROMOSI KHUSUS (3 SKEMA PROMO SESUAI INSTRUKSI IBU IRENE) -->
+  <section id="promo" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-pink-100">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-xs uppercase tracking-wider mb-2">
+        🎁 Penawaran Istimewa
+      </span>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900">
+        3 Skema Promo Sweet 'n Sum
+      </h2>
+      <p class="text-xs sm:text-sm text-gray-500 mt-1">
+        Dapatkan potongan harga khusus, bonus donat gratis, dan hadiah ulang tahun saat berkunjung ke Home Cafe kami.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Promo 1: Sarapan Pagi Bundling -->
+      <div class="bg-white rounded-3xl p-5 border border-pink-200 shadow-card flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-3 -right-3 w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center text-xl">
+          🌅
+        </div>
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 font-bold text-[11px] mb-2 border border-amber-200">
+            PROMO 1 • SARAPAN HEMAT
+          </span>
+          <h3 class="font-heading text-lg font-bold text-gray-900 mb-1">
+            Paket Sarapan Pagi
+          </h3>
+          <p class="text-xs text-gray-600 mb-4">
+            Nikmati bundling nikmat berenergi: <strong>Dimsum Mentai Torch + Es Teh Jumbo Segar + 1 Donat Kentang Menul</strong>.
+          </p>
+
+          <div class="bg-pink-50/70 p-3 rounded-2xl border border-pink-100 mb-4">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="text-gray-500 line-through">Harga Normal: Rp 23.000</span>
+              <span class="font-bold text-emerald-600">Hemat Rp 5.000</span>
+            </div>
+            <div class="text-xl font-extrabold text-rose-600">
+              Rp 18.000 <span class="text-xs font-normal text-gray-500">/ paket</span>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          onclick="addToCart('paket-sarapan-pagi')" 
+          class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-95"
+        >
+          <span>+ Ambil Paket Sarapan</span>
+        </button>
+      </div>
+
+      <!-- Promo 2: Ulang Tahun (Beli 4 Gratis 2 Donat via KTP) -->
+      <div class="bg-white rounded-3xl p-5 border border-pink-200 shadow-card flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-3 -right-3 w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center text-xl">
+          🎂
+        </div>
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-rose-50 text-rose-800 font-bold text-[11px] mb-2 border border-rose-200">
+            PROMO 2 • BIRTHDAY SPECIAL
+          </span>
+          <h3 class="font-heading text-lg font-bold text-gray-900 mb-1">
+            Promo Ulang Tahun: Beli 4 Gratis 2
+          </h3>
+          <p class="text-xs text-gray-600 mb-4">
+            Khusus menu Donat Kentang! Beli 4 donat, otomatis dapatkan <strong>GRATIS 2 donat tambahan</strong> dengan menunjukkan kartu KTP asli saat mengambil pesanan di kasir.
+          </p>
+
+          <div class="bg-rose-50/70 p-3 rounded-2xl border border-rose-100 mb-4 text-xs text-rose-900">
+            <div class="font-bold mb-1 flex items-center gap-1">
+              <span>🪪</span> Syarat Penukaran:
+            </div>
+            <ul class="text-[11px] text-gray-600 space-y-1">
+              <li>• Berlaku pada bulan/hari ulang tahun Anda</li>
+              <li>• Cukup tunjukkan KTP asli ke kasir kami</li>
+              <li>• Beli 4 donat otomatis terhitung 6 donat di kasir</li>
+            </ul>
+          </div>
+        </div>
+
+        <button 
+          onclick="claimBirthdayPromo()" 
+          class="w-full py-2.5 rounded-xl bg-white hover:bg-pink-50 border border-rose-300 text-rose-700 font-bold text-xs shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95"
+        >
+          <span>🎁 Klaim Promo Ultah (Beli 4 Gratis 2)</span>
+        </button>
+      </div>
+
+      <!-- Promo 3: Dine-In Es Krim Gabin Free Donat -->
+      <div class="bg-white rounded-3xl p-5 border border-pink-200 shadow-card flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-3 -right-3 w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center text-xl">
+          🍦
+        </div>
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 font-bold text-[11px] mb-2 border border-emerald-200">
+            PROMO 3 • MAKAN DI TEMPAT
+          </span>
+          <h3 class="font-heading text-lg font-bold text-gray-900 mb-1">
+            Free Donat Setiap Es Krim Gabin
+          </h3>
+          <p class="text-xs text-gray-600 mb-4">
+            Nikmati segarnya biskuit sandwich Es Krim Gabin (pilihan Vanila Coklat, Stroberi, Matcha) khusus makan di tempat (Dine-in) dan langsung dapatkan <strong>GRATIS 1 Donat Manis</strong>!
+          </p>
+
+          <div class="bg-emerald-50/70 p-3 rounded-2xl border border-emerald-100 mb-4 text-xs text-emerald-900">
+            <div class="font-bold mb-1 flex items-center gap-1">
+              <span>✨</span> Sistem Otomatis di Web:
+            </div>
+            <p class="text-[11px] text-gray-600">
+              Pilih tipe pesanan <em>Makan di Tempat (Dine-in)</em> di keranjang, sistem kasir akan langsung menambahkan 1 Donat Gratis (Rp 0) ke struk digital Anda!
+            </p>
+          </div>
+        </div>
+
+        <button 
+          onclick="openVariantModal('es-krim-gabin')" 
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 active:scale-95"
+        >
+          <span>+ Pesan Es Krim Gabin</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION: FASILITAS HOME CAFE (READING & PLAYING CORNER) -->
+  <section id="fasilitas" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-pink-100">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-rose-700 font-bold text-xs uppercase tracking-wider mb-2">
+        🏡 Suasana Home Cafe
+      </span>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900">
+        Fasilitas Fisik Ramah Anak & Keluarga
+      </h2>
+      <p class="text-xs sm:text-sm text-gray-500 mt-1">
+        Dirancang khusus untuk menghadirkan kenyamanan layaknya di rumah sendiri dengan sudut baca yang teduh dan area bermain anak yang aman.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Facility 1: Reading Corner -->
+      <div class="bg-white rounded-3xl p-5 border border-pink-100 shadow-card hover:shadow-soft transition group flex flex-col justify-between">
+        <div>
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-pink-100 mb-4">
+            <img 
+              src="images/reading-corner-rak-buku.jpg" 
+              alt="Rak Buku Reading Corner Sweet n Sum Home Cafe" 
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 text-white">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold">Area Santai & Literasi</span>
+              <h4 class="text-base font-bold">Reading Corner & Rak Buku</h4>
+            </div>
+          </div>
+
+          <h3 class="font-heading text-lg font-bold text-gray-900 mb-2">
+            📖 Reading Corner & Rak Buku Lengkap
+          </h3>
+          <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            Sudut baca nyaman dilengkapi <strong>rak buku kayu estetik</strong> berisi koleksi buku cerita bergambar anak, komik edukasi, novel santai, serta majalah gaya hidup. Tempat sempurna untuk orang tua rileks menikmati camilan sambil membaca buku bersama si kecil.
+          </p>
+        </div>
+
+        <button 
+          onclick="openFacilityGallery('reading')" 
+          class="w-full py-2.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-rose-700 font-bold text-xs border border-pink-200 transition flex items-center justify-center gap-1.5"
+        >
+          <span>Lihat Foto Suasana Reading Corner</span>
+          <span>➔</span>
+        </button>
+      </div>
+
+      <!-- Facility 2: Playing Corner -->
+      <div class="bg-white rounded-3xl p-5 border border-pink-100 shadow-card hover:shadow-soft transition group flex flex-col justify-between">
+        <div>
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-pink-100 mb-4">
+            <img 
+              src="images/playing-corner-perosotan.jpg" 
+              alt="Perosotan Plastik Playing Corner Ramah Anak Sweet n Sum" 
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 text-white">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[10px] font-bold">Kids Friendly</span>
+              <h4 class="text-base font-bold">Playing Corner & Perosotan</h4>
+            </div>
+          </div>
+
+          <h3 class="font-heading text-lg font-bold text-gray-900 mb-2">
+            🧸 Playing Corner & Perosotan Plastik
+          </h3>
+          <p class="text-xs text-gray-600 leading-relaxed mb-4">
+            Area bermain edukatif anak yang bersih dan higienis. Dilengkapi <strong>perosotan plastik warna-warni yang kokoh dan aman</strong>, karpet busa lembut anti-benturan, meja mewarnai, serta mainan sensori kayu (*wooden toys*) agar si kecil ceria dan betah bermain.
+          </p>
+        </div>
+
+        <button 
+          onclick="openFacilityGallery('playing')" 
+          class="w-full py-2.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-rose-700 font-bold text-xs border border-pink-200 transition flex items-center justify-center gap-1.5"
+        >
+          <span>Lihat Foto Suasana Playing Corner</span>
+          <span>➔</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION: EVENT KHUSUS "DECORATING DONUT" UNTUK SISWA TK & SD -->
+  <section id="event" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-pink-100">
+    <div class="bg-gradient-to-br from-rose-50 via-white to-pink-50 rounded-3xl p-6 sm:p-10 border border-pink-200 shadow-soft">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left: Event Info & Highlights -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-600 text-white font-bold text-xs uppercase tracking-wider">
+            <span>🍩🎨</span> EVENT BERKALA SWEET 'N SUM
+          </div>
+
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">
+            Workshop Kreatif: <br><span class="text-rose-600 italic">"Decorating Donut"</span> untuk Siswa TK & SD
+          </h2>
+
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            Ajak si kecil mengasah kreativitas dan motorik halusnya dengan menghias donat kentang khas Sweet 'n Sum! Setiap peserta cilik mendapatkan fasilitas komplit: <strong>apron, topi chef, donat, butter cream, topping donat dan box</strong>, serta <strong>Sertifikat resmi by. Sweet 'n Sum</strong>.
+          </p>
+
+          <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+            <div class="p-3 rounded-2xl bg-white border border-pink-100 shadow-xs">
+              <span class="text-base block mb-0.5">🗓️</span>
+              <span class="font-bold text-gray-800 block">Jadwal Sesi</span>
+              <span class="text-gray-500 text-[11px]">Sabtu Pagi & Minggu Sore</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-white border border-pink-100 shadow-xs">
+              <span class="text-base block mb-0.5">🧒</span>
+              <span class="font-bold text-gray-800 block">Peserta</span>
+              <span class="text-gray-500 text-[11px]">Siswa TK & SD (Kelas 1-6)</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-white border border-pink-100 shadow-xs col-span-2">
+              <span class="text-base inline-block mr-1">🎁</span>
+              <span class="font-bold text-gray-800 inline-block mb-1">Fasilitas Peserta Lengkap:</span>
+              <p class="text-gray-600 text-[11px] leading-relaxed">
+                Apron, topi chef, donat, butter cream, topping donat dan box kemasan.
+              </p>
+            </div>
+            <div class="p-3 rounded-2xl bg-white border border-pink-100 shadow-xs col-span-2 flex items-center justify-between">
+              <div>
+                <span class="text-base inline-block mr-1">📜</span>
+                <span class="font-bold text-gray-800 inline-block">Sertifikat Kelulusan:</span>
+                <span class="text-rose-600 text-xs font-bold block sm:inline sm:ml-2">by. Sweet 'n Sum</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">Termasuk</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Online Registration Form -->
+        <div class="lg:col-span-6 bg-white p-5 sm:p-7 rounded-2xl border border-pink-200 shadow-card">
+          <div class="mb-4">
+            <h3 class="font-heading text-lg font-bold text-gray-900">
+              Formulir Pendaftaran Online
+            </h3>
+            <p class="text-xs text-gray-500">
+              Isi data di bawah ini untuk mengamankan slot kursi si kecil (Slot terbatas 15 anak/sesi).
+            </p>
+          </div>
+
+          <form id="donutEventForm" onsubmit="return handleDonutEventSubmit(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Nama Lengkap Anak *</label>
+              <input 
+                type="text" 
+                id="eventChildName" 
+                required 
+                placeholder="Contoh: Kenzo Basuki"
+                class="w-full px-3.5 py-2 rounded-xl bg-pink-50/50 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none transition"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Jenjang Pendidikan *</label>
+                <select 
+                  id="eventChildCategory" 
+                  class="w-full px-3.5 py-2 rounded-xl bg-pink-50/50 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none transition"
+                >
+                  <option value="TK (Taman Kanak-Kanak)">TK (Taman Kanak-Kanak)</option>
+                  <option value="SD Kelas 1 - 3">SD Kelas 1 - 3</option>
+                  <option value="SD Kelas 4 - 6">SD Kelas 4 - 6</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Nama Orang Tua / Wali *</label>
+                <input 
+                  type="text" 
+                  id="eventParentName" 
+                  required 
+                  placeholder="Contoh: Bunda Irene"
+                  class="w-full px-3.5 py-2 rounded-xl bg-pink-50/50 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">No. WhatsApp Orang Tua *</label>
+                <input 
+                  type="tel" 
+                  id="eventParentWhatsapp" 
+                  required 
+                  placeholder="Contoh: 08123456789"
+                  class="w-full px-3.5 py-2 rounded-xl bg-pink-50/50 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none transition"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Pilihan Sesi Event *</label>
+                <select 
+                  id="eventSession" 
+                  class="w-full px-3.5 py-2 rounded-xl bg-pink-50/50 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none transition"
+                >
+                  <option value="Sabtu Pagi (09.00 - 11.00 WIB)">Sabtu Pagi (09.00 - 11.00 WIB)</option>
+                  <option value="Minggu Sore (15.30 - 17.30 WIB)">Minggu Sore (15.30 - 17.30 WIB)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Catatan Tambahan / Alergi Anak (Opsional)</label>
+              <input 
+                type="text" 
+                id="eventDietaryNotes" 
+                placeholder="Contoh: Alergi kacang tanah, suka glaze stroberi"
+                class="w-full px-3.5 py-2 rounded-xl bg-pink-50/50 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none transition"
+              />
+            </div>
+
+            <button 
+              type="submit" 
+              class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-95"
+            >
+              <span>Daftar Event Sekarang</span>
+              <span>➔</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION: TESTIMONI & SOCIAL PROOF -->
+  <section id="testimoni" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-pink-100">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-rose-700 font-bold text-xs uppercase tracking-wider mb-2">
+        💬 Cerita Pelanggan
+      </span>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900">
+        Apa Kata Mereka Tentang Sweet 'n Sum?
+      </h2>
+      <p class="text-xs sm:text-sm text-gray-500 mt-1">
+        Kepuasan keluarga dan penikmat kuliner di Semarang yang telah merasakan kehangatan suasana Home Cafe kami.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Review 1 -->
+      <div class="bg-white p-5 rounded-3xl border border-pink-100 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">
+            ★★★★★
+          </div>
+          <p class="text-xs text-gray-700 italic leading-relaxed mb-4">
+            "Dimsum goreng keju lumernya beneran nagih banget! Kejunya molor melimpah dan kulitnya krispi garing. Anak-anak saya juga betah banget di Playing Corner sementara kami para orang tua bisa ngobrol santai sambil ngopi dan makan pisang bolen."
+          </p>
+        </div>
+        <div class="flex items-center gap-3 pt-3 border-t border-pink-50">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80" alt="Ibu Ratna Dewi" class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-bold text-xs text-gray-900">Ibu Ratna Dewi</div>
+            <div class="text-[11px] text-gray-400">Warga Plamongan Indah (Ibu 2 Anak)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="bg-white p-5 rounded-3xl border border-pink-100 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">
+            ★★★★★
+          </div>
+          <p class="text-xs text-gray-700 italic leading-relaxed mb-4">
+            "Dimsum mentai torch-nya juara di Semarang Timur! Saus mentainya creamy tobiko dan aroma smoky bakarannya dapet banget. Ditambah es jeruk perasnya segar alami tanpa perisa buatan. Pelayanan cepat dan bayar kasir via QRIS praktis."
+          </p>
+        </div>
+        <div class="flex items-center gap-3 pt-3 border-t border-pink-50">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Dimas Prasetyo" class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-bold text-xs text-gray-900">Dimas Prasetyo</div>
+            <div class="text-[11px] text-gray-400">Food Enthusiast & Pekerja WFC</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="bg-white p-5 rounded-3xl border border-pink-100 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">
+            ★★★★★
+          </div>
+          <p class="text-xs text-gray-700 italic leading-relaxed mb-4">
+            "Es krim gabin matcha plus donat gratisnya luar biasa. Suasana cafenya kalem banget dengan nuansa pink pastel yang teduh. Bikin adem dan nyaman. Kemarin ikut event Decorating Donut, anak saya senang sekali dapat topi chef dan bawa donat hiasan sendiri!"
+          </p>
+        </div>
+        <div class="flex items-center gap-3 pt-3 border-t border-pink-50">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80" alt="Sheila Clarissa" class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <div class="font-bold text-xs text-gray-900">Sheila Clarissa</div>
+            <div class="text-[11px] text-gray-400">Pelanggan Setia & Peserta Event</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION: LOKASI & ALUR HYBRID ORDERING -->
+  <section id="lokasi" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-pink-100">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pink-200 shadow-card">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-rose-700 font-bold text-xs uppercase tracking-wider mb-2">
+            📍 Kunjungi Kami
+          </span>
+          <h3 class="font-heading text-2xl font-bold text-gray-900 mb-2">
+            Home Cafe Sweet 'n Sum
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mb-4 leading-relaxed">
+            Perumahan Plamongan Indah, Semarang. Tersedia area parkir yang leluasa, fasilitas toilet bersih, musala, reading area, dan playing corner ramah anak.
+          </p>
+
+          <div class="space-y-2 text-xs text-gray-700 mb-6">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🕒</span>
+              <span><strong>Jam Operasional:</strong> Buka Setiap Hari (9 AM - 9 PM)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-base">💳</span>
+              <span><strong>Metode Bayar Onsite:</strong> Uang Tunai (Cash) & QRIS Nasional (Semua Bank / E-Wallet)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-base">🛵</span>
+              <span><strong>Pemesanan Online:</strong> Tersedia di ShopeeFood Pengiriman Cepat</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a 
+              href="https://maps.google.com/?q=Plamongan+Indah+Semarang" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition flex items-center gap-1.5"
+            >
+              <span>Buka Google Maps</span>
+              <span class="text-[10px]">↗</span>
+            </a>
+            <button 
+              onclick="openShopeeFoodModal()" 
+              class="px-4 py-2.5 rounded-full bg-orange-50 hover:bg-orange-100 text-[#EE4D2D] border border-orange-200 font-bold text-xs transition flex items-center gap-1.5"
+            >
+              <span>Order via ShopeeFood</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Alur Hybrid Visual Guide -->
+        <div class="bg-pink-50/60 p-5 rounded-2xl border border-pink-100">
+          <h4 class="font-bold text-xs text-rose-800 uppercase tracking-wider mb-3">
+            Cara Praktis Pesan di Home Cafe:
+          </h4>
+          <ol class="space-y-3 text-xs text-gray-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-rose-600 text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+              <div>
+                <span class="font-bold text-gray-900 block">Pilih Menu Lewat Smartphone</span>
+                <span class="text-gray-500 text-[11px]">Buka web ini saat duduk di meja atau sedang antre, tambahkan menu favorit ke keranjang.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-rose-600 text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+              <div>
+                <span class="font-bold text-gray-900 block">Buat Ringkasan Struk Digital</span>
+                <span class="text-gray-500 text-[11px]">Klik "Tunjukkan Layar Ini ke Kasir" untuk memunculkan kode pesanan unik & rincian total.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-rose-600 text-white font-bold text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+              <div>
+                <span class="font-bold text-gray-900 block">Bayar di Kasir (Cash / QRIS)</span>
+                <span class="text-gray-500 text-[11px]">Kasir memverifikasi pesanan Anda. Bayar dengan uang tunai atau scan QRIS di meja kasir.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-pink-100 py-8 px-4 sm:px-6 text-xs text-gray-500">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-heading font-bold text-sm">
+          S
+        </div>
+        <div>
+          <span class="font-bold text-gray-800 text-sm block">Sweet 'n Sum Home Cafe</span>
+          <span class="text-[11px] text-rose-600 font-semibold block">"Choose to be Happy Choose Sweet 'n Sum"</span>
+          <span class="text-[11px] text-gray-400">Pemilik: Ibu Irene Eka Juliani • Plamongan Indah, Semarang • Buka: 9 AM - 9 PM</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs font-medium">
+        <a href="#katalog" class="hover:text-rose-600 transition">Katalog Menu</a>
+        <a href="#promo" class="hover:text-rose-600 transition">Promo Spesial</a>
+        <a href="#fasilitas" class="hover:text-rose-600 transition">Reading & Playing Corner</a>
+        <a href="#event" class="hover:text-rose-600 transition">Event Donut Anak</a>
+      </div>
+
+      <div class="text-center md:text-right text-[11px] text-gray-400">
+        © 2026 Sweet 'n Sum. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================== -->
+  <!-- 5. STICKY FLOATING CART BUTTON (BOTTOM SCREEN - MOBILE UX PRIORITY) -->
+  <!-- ============================================================== -->
+  <div 
+    id="floatingCartBar" 
+    class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:w-96 z-40 transform translate-y-full opacity-0 transition-all duration-300 ease-out pointer-events-auto"
+  >
+    <div class="bg-gradient-to-r from-rose-700 via-rose-600 to-pink-600 rounded-2xl p-3 sm:p-3.5 shadow-floating text-white flex items-center justify-between gap-3 border border-rose-400/40 pulse-cart">
+      
+      <!-- Cart Summary Indicator -->
+      <div class="flex items-center gap-3 pl-1">
+        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-lg shadow-inner">
+          🛒
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="floatingItemCount" class="text-xs font-bold uppercase tracking-wide bg-white/20 px-2 py-0.5 rounded-full text-pink-100">
+              0 Item
+            </span>
+          </div>
+          <div id="floatingTotalPrice" class="text-base sm:text-lg font-black tracking-tight drop-shadow">
+            Rp 0
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button 
+        onclick="openCartDrawer()" 
+        class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-white hover:bg-pink-50 text-rose-700 font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center gap-1.5"
+      >
+        <span>Lihat Pesanan</span>
+        <span class="text-rose-500 font-bold">➔</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL / DRAWER: KERANJANG BELANJA & KALKULATOR PESANAN -->
+  <!-- ============================================================== -->
+  <div id="cartBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300" onclick="closeCartDrawer()"></div>
+
+  <div 
+    id="cartDrawer" 
+    class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#FFF7F9] z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between"
+  >
+    <!-- Drawer Header -->
+    <div class="p-4 bg-white border-b border-pink-100 flex items-center justify-between shadow-xs">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🛍️</span>
+        <div>
+          <h3 class="font-heading text-lg font-bold text-gray-900 leading-tight">Keranjang Belanja</h3>
+          <p class="text-[11px] text-gray-500">Sweet 'n Sum Home Cafe</p>
+        </div>
+      </div>
+      <button onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-pink-50 text-gray-400 hover:text-gray-700 transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyCartState" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+      <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center text-3xl mb-3">
+        🛒
+      </div>
+      <h4 class="font-bold text-gray-800 text-base mb-1">Keranjang Masih Kosong</h4>
+      <p class="text-xs text-gray-500 max-w-xs mb-4">
+        Belum ada menu yang dipilih. Yuk pilih dimsum lumer, pastry bolen, atau es jeruk peras favoritmu!
+      </p>
+      <button onclick="closeCartDrawer()" class="px-5 py-2.5 rounded-full bg-rose-600 text-white font-bold text-xs shadow hover:bg-rose-700 transition">
+        Pilih Menu Sekarang
+      </button>
+    </div>
+
+    <!-- Filled Cart Content -->
+    <div id="cartContent" class="hidden flex-1 overflow-y-auto p-4 space-y-4">
+      
+      <!-- Order Type Switcher (Dine-in vs Takeaway) -->
+      <div class="bg-white p-3 rounded-2xl border border-pink-100 shadow-xs">
+        <span class="block text-xs font-bold text-gray-700 mb-2">Pilih Cara Menikmati:</span>
+        <div class="flex gap-2">
+          <button 
+            id="btnOrderTypeDineIn" 
+            onclick="setOrderType('dine-in')" 
+            class="flex-1 py-2 px-3 rounded-lg text-xs font-bold bg-rose-600 text-white shadow transition"
+          >
+            🍽️ Dine In (Makan di Tempat)
+          </button>
+          <button 
+            id="btnOrderTypeTakeaway" 
+            onclick="setOrderType('takeaway')" 
+            class="flex-1 py-2 px-3 rounded-lg text-xs font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition"
+          >
+            🛍️ Take Away (Bungkus)
+          </button>
+        </div>
+
+        <!-- Table Selector for Dine In -->
+        <div id="tableInputWrapper" class="mt-2.5 pt-2.5 border-t border-pink-50 flex items-center justify-between gap-2">
+          <label class="text-[11px] font-bold text-gray-600">Nomor Meja Anda:</label>
+          <select id="tableSelect" class="text-xs py-1 px-2.5 rounded-lg border border-pink-200 bg-pink-50/50 font-semibold text-rose-700 focus:outline-none">
+            <option value="Meja 01">Meja 01</option>
+            <option value="Meja 02">Meja 02</option>
+            <option value="Meja 03">Meja 03</option>
+            <option value="Meja 04">Meja 04</option>
+            <option value="Meja 05">Meja 05</option>
+            <option value="Meja 06">Meja 06</option>
+            <option value="Area Reading Corner">Area Reading Corner</option>
+            <option value="Area Playing Corner">Area Playing Corner</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Customer Details Input -->
+      <div class="bg-white p-3 rounded-2xl border border-pink-100 shadow-xs space-y-2">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Nama Pemesan:</label>
+          <input 
+            type="text" 
+            id="customerNameInput" 
+            placeholder="Contoh: Dustin / Mbak Sarah" 
+            class="w-full px-3 py-1.5 rounded-lg bg-pink-50/40 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Catatan Tambahan (Opsional):</label>
+          <input 
+            type="text" 
+            id="customerNotesInput" 
+            placeholder="Contoh: Chili oil dipisah, saus sambal ekstra" 
+            class="w-full px-3 py-1.5 rounded-lg bg-pink-50/40 border border-pink-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Cart Item List -->
+      <div class="space-y-2" id="cartDrawerItems">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Dynamic Promo Alert Section -->
+      <div id="cartPromoSection" class="space-y-2">
+        <!-- Dynamic Promo Badges (Gabin Free Donat, Birthday Promo) -->
+      </div>
+
+    </div>
+
+    <!-- Drawer Footer (Subtotal & CTA Checkout Kasir) -->
+    <div class="p-4 bg-white border-t border-pink-100 shadow-lg space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-gray-500 font-medium">Estimasi Total Bayar:</span>
+        <span id="cartSubtotal" class="font-extrabold text-xl text-rose-600">Rp 0</span>
+      </div>
+
+      <button 
+        onclick="generateKasirReceipt()" 
+        class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95"
+      >
+        <span>🧾 Tunjukkan Layar Ini ke Kasir</span>
+        <span>➔</span>
+      </button>
+
+      <p class="text-[10px] text-center text-gray-400">
+        Klik tombol di atas untuk membuka Struk Digital & Kode Pembayaran Cash / QRIS di kasir.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: STRUK DIGITAL KASIR ("TUNJUKKAN LAYAR INI KE KASIR") -->
+  <!-- ============================================================== -->
+  <div id="receiptModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-pink-200 my-auto animate-float">
+      
+      <!-- Top banner of receipt -->
+      <div class="bg-gradient-to-r from-rose-600 to-pink-600 p-4 text-white text-center relative">
+        <button onclick="closeReceiptModal()" class="absolute top-3 right-3 text-white/80 hover:text-white text-lg">✕</button>
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold tracking-wider uppercase mb-1">
+          Sweet 'n Sum Home Cafe
+        </span>
+        <h3 class="font-heading text-xl font-bold">Ringkasan Pesanan Kasir</h3>
+        <p class="text-[11px] text-pink-100">Silakan tunjukkan layar ini ke kasir untuk verifikasi & bayar</p>
+      </div>
+
+      <!-- Printable Receipt Body -->
+      <div id="printableReceipt" class="p-5 receipt-paper text-gray-800 space-y-4">
+        
+        <!-- Status Box -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center">
+          <span class="inline-flex items-center gap-1.5 text-amber-800 font-extrabold text-xs">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            MENUNGGU PEMBAYARAN DI KASIR
+          </span>
+        </div>
+
+        <!-- Meta info -->
+        <div class="grid grid-cols-2 gap-2 text-xs border-b border-dashed border-gray-300 pb-3">
+          <div>
+            <span class="text-gray-400 block text-[10px]">No. Pesanan:</span>
+            <span id="receiptOrderNumber" class="font-extrabold text-rose-700 text-sm">#SNS-0000</span>
+          </div>
+          <div>
+            <span class="text-gray-400 block text-[10px]">Waktu:</span>
+            <span id="receiptDateTime" class="font-semibold text-gray-700 text-[11px]">-</span>
+          </div>
+          <div>
+            <span class="text-gray-400 block text-[10px]">Nama Pelanggan:</span>
+            <span id="receiptCustomerName" class="font-bold text-gray-800">-</span>
+          </div>
+          <div>
+            <span class="text-gray-400 block text-[10px]">Tipe Pesanan:</span>
+            <span id="receiptOrderType" class="font-bold text-rose-600">-</span>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <div>
+          <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-1">Rincian Menu:</span>
+          <div id="receiptItemsContainer" class="space-y-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Notes if any -->
+        <div id="receiptNotesWrapper" class="hidden bg-gray-50 p-2.5 rounded-xl border border-gray-200 text-xs">
+          <span class="font-bold text-gray-700 block text-[10px]">Catatan Khusus:</span>
+          <span id="receiptNotesText" class="text-gray-600 italic">-</span>
+        </div>
+
+        <!-- Total Box -->
+        <div class="pt-2 border-t-2 border-dashed border-gray-300 flex items-center justify-between">
+          <span class="font-bold text-gray-800 text-sm">TOTAL TAGIHAN:</span>
+          <span id="receiptTotalAmount" class="font-black text-2xl text-rose-600">Rp 0</span>
+        </div>
+
+        <!-- Payment Instructions at Cashier -->
+        <div class="bg-pink-50/70 p-3.5 rounded-2xl border border-pink-200 space-y-3">
+          <div class="text-center">
+            <span class="font-bold text-xs text-gray-800 block">Pilihan Pembayaran di Kasir:</span>
+            <span class="text-[11px] text-gray-500">Pilih Tunai atau Pindai QRIS Nasional</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-white p-2.5 rounded-xl border border-pink-100 text-center">
+              <span class="text-lg block">💵</span>
+              <span class="font-bold text-gray-800 block">Uang Tunai (Cash)</span>
+              <span class="text-[10px] text-gray-400">Kasir menerima uang pas / kembalian</span>
+            </div>
+
+            <div class="bg-white p-2.5 rounded-xl border border-pink-100 text-center">
+              <span class="text-lg block">📱</span>
+              <span class="font-bold text-gray-800 block">QRIS Nasional</span>
+              <span class="text-[10px] text-gray-400">BCA, Mandiri, GoPay, OVO, ShopeePay</span>
+            </div>
+          </div>
+
+          <!-- QRIS Simulator Code Display -->
+          <div class="bg-white p-3 rounded-xl border border-pink-200 flex flex-col items-center justify-center text-center">
+            <span class="text-[10px] font-bold text-gray-500 mb-1">SCAN QRIS KASIR SWEET 'N SUM:</span>
+            <!-- Simulated QRIS Image with SVG fallback -->
+            <img 
+              src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=SWEET-N-SUM-PLAMONGAN-INDAH-QRIS-PAYMENT" 
+              alt="QRIS Sweet n Sum" 
+              class="w-32 h-32 rounded-lg border border-gray-300 p-1 bg-white shadow-xs"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'white\'/><rect x=\'10\' y=\'10\' width=\'30\' height=\'30\' fill=\'black\'/><rect x=\'15\' y=\'15\' width=\'20\' height=\'20\' fill=\'white\'/><rect x=\'20\' y=\'20\' width=\'10\' height=\'10\' fill=\'black\'/><rect x=\'60\' y=\'10\' width=\'30\' height=\'30\' fill=\'black\'/><rect x=\'65\' y=\'15\' width=\'20\' height=\'20\' fill=\'white\'/><rect x=\'70\' y=\'20\' width=\'10\' height=\'10\' fill=\'black\'/><rect x=\'10\' y=\'60\' width=\'30\' height=\'30\' fill=\'black\'/><rect x=\'15\' y=\'65\' width=\'20\' height=\'20\' fill=\'white\'/><rect x=\'20\' y=\'70\' width=\'10\' height=\'10\' fill=\'black\'/><rect x=\'45\' y=\'20\' width=\'10\' height=\'10\' fill=\'black\'/><rect x=\'45\' y=\'45\' width=\'15\' height=\'15\' fill=\'black\'/><rect x=\'65\' y=\'65\' width=\'20\' height=\'20\' fill=\'black\'/></svg>';"
+            />
+            <span class="text-[10px] font-semibold text-gray-600 mt-1">NMID: ID102026888492</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Buttons Modal Footer -->
+      <div class="p-4 bg-gray-50 border-t border-gray-200 flex flex-col gap-2">
+        <button 
+          id="btnSendToWhatsApp"
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center justify-center gap-2"
+        >
+          <span>💬 Kirim Salinan ke WhatsApp Kasir</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button 
+            onclick="printReceipt()" 
+            class="py-2 rounded-xl bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-bold text-xs transition flex items-center justify-center gap-1"
+          >
+            <span>🖨️ Simpan / Cetak</span>
+          </button>
+          <button 
+            onclick="resetAndNewOrder()" 
+            class="py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center justify-center gap-1"
+          >
+            <span>✓ Selesai & Baru</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: PILIHAN RASA ES KRIM GABIN -->
+  <!-- ============================================================== -->
+  <div id="variantModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border border-pink-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="variantModalIcon" class="text-xl">✨</span>
+          <h3 id="variantModalTitle" class="font-heading text-lg font-bold text-gray-900">Pilih Varian</h3>
+        </div>
+        <button onclick="closeVariantModal()" class="text-gray-400 hover:text-gray-700 text-lg">✕</button>
+      </div>
+
+      <div class="flex items-center gap-3 p-3 bg-pink-50 rounded-2xl border border-pink-100">
+        <img id="variantModalItemImage" src="" alt="" class="w-14 h-14 object-cover rounded-xl shadow-xs">
+        <div>
+          <h4 id="variantModalItemName" class="font-bold text-sm text-gray-900">Menu</h4>
+          <span id="variantModalItemPrice" class="text-xs font-extrabold text-rose-600">Rp 0</span>
+          <span id="variantModalItemBonus" class="block text-[10px] text-emerald-700 font-semibold mt-0.5"></span>
+        </div>
+      </div>
+
+      <div id="variantOptionsContainer" class="space-y-2">
+        <!-- Rendered by JS -->
+      </div>
+
+      <button 
+        onclick="confirmVariantSelection()" 
+        class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition"
+      >
+        Konfirmasi & Tambah ke Keranjang
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: SHOPEEFOOD DELIVERY REDIRECT -->
+  <!-- ============================================================== -->
+  <div id="shopeeFoodModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-orange-200 shadow-2xl text-center space-y-4">
+      <div class="w-16 h-16 bg-orange-100 text-[#EE4D2D] rounded-full flex items-center justify-center mx-auto text-2xl">
+        🛵
+      </div>
+      <div>
+        <h3 class="font-heading text-lg font-bold text-gray-900 mb-1">
+          Pesan via ShopeeFood
+        </h3>
+        <p class="text-xs text-gray-500 leading-relaxed">
+          Ingin menikmati kelezatan Sweet 'n Sum dari rumah? Anda akan dialihkan ke toko resmi kami di aplikasi ShopeeFood untuk pengiriman instan.
+        </p>
+      </div>
+
+      <div class="bg-orange-50 p-3 rounded-2xl border border-orange-100 text-xs text-orange-900 text-left space-y-1">
+        <div class="font-bold flex items-center gap-1.5">
+          <span>✨</span> Keuntungan Delivery Online:
+        </div>
+        <ul class="text-[11px] text-gray-600 space-y-0.5 pl-3 list-disc">
+          <li>Pengiriman cepat sampai di depan pintu</li>
+          <li>Bisa gunakan voucher Gratis Ongkir Shopee</li>
+          <li>Kemasan khusus anti tumpah & hangat</li>
+        </ul>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="closeShopeeFoodModal()" class="flex-1 py-2.5 rounded-xl border border-gray-300 text-gray-600 font-semibold text-xs hover:bg-gray-50 transition">
+          Batal
+        </button>
+        <button onclick="proceedToShopeeFood()" class="flex-1 py-2.5 rounded-xl bg-[#EE4D2D] hover:bg-[#d73f21] text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1">
+          <span>Buka ShopeeFood</span>
+          <span>↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: TIKET PENDAFTARAN EVENT DECORATING DONUT -->
+  <!-- ============================================================== -->
+  <div id="donutEventModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden border border-pink-200 shadow-2xl space-y-4">
+      <div class="bg-gradient-to-r from-rose-500 to-pink-500 p-4 text-white text-center">
+        <span class="text-2xl block mb-1">🎉</span>
+        <h3 class="font-heading text-lg font-bold">Pendaftaran Berhasil!</h3>
+        <p class="text-xs text-pink-100">Tiket Peserta Cilik Decorating Donut</p>
+      </div>
+
+      <div class="p-5 pt-0 space-y-3 text-xs text-gray-700">
+        <div class="bg-pink-50 p-3 rounded-2xl border border-pink-100 space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-gray-500 text-[10px]">No. Registrasi:</span>
+            <span id="ticketRegCode" class="font-mono font-bold text-rose-700">REG-000</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500 text-[10px]">Nama Anak:</span>
+            <span id="ticketChildName" class="font-bold text-gray-900">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500 text-[10px]">Kategori:</span>
+            <span id="ticketCategory" class="font-semibold text-gray-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500 text-[10px]">Orang Tua:</span>
+            <span id="ticketParentName" class="font-semibold text-gray-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500 text-[10px]">Sesi:</span>
+            <span id="ticketSession" class="font-semibold text-emerald-700">-</span>
+          </div>
+          <div class="pt-1.5 border-t border-pink-200/60 text-[10px] space-y-0.5">
+            <div><strong>Fasilitas:</strong> Apron, Topi Chef, Donat, Butter Cream, Topping & Box</div>
+            <div><strong>Sertifikat:</strong> by. Sweet 'n Sum</div>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-gray-500 text-center">
+          Simpan kode registrasi ini dan tunjukkan saat hari pelaksanaan kegiatan di Sweet n Sum Home Cafe.
+        </p>
+
+        <button 
+          id="btnTicketWhatsApp" 
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center justify-center gap-1.5"
+        >
+          <span>💬 Konfirmasi via WhatsApp Panitia</span>
+        </button>
+
+        <button 
+          onclick="closeDonutEventModal()" 
+          class="w-full py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs transition"
+        >
+          Tutup Tiket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: GALERI FASILITAS (READING & PLAYING CORNER) -->
+  <!-- ============================================================== -->
+  <div id="facilityModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 border border-pink-200 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="facilityModalTitle" class="font-heading text-lg font-bold text-gray-900">Suasana Fasilitas Cafe</h3>
+        <button onclick="closeFacilityModal()" class="text-gray-400 hover:text-gray-700 text-lg">✕</button>
+      </div>
+
+      <p id="facilityModalDesc" class="text-xs text-gray-600 leading-relaxed">
+        Deskripsi fasilitas cafe.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <img id="facilityModalImg1" src="" alt="Fasilitas Sweet n Sum 1" class="w-full h-40 object-cover rounded-2xl border border-pink-100 shadow-xs">
+        <img id="facilityModalImg2" src="" alt="Fasilitas Sweet n Sum 2" class="w-full h-40 object-cover rounded-2xl border border-pink-100 shadow-xs">
+      </div>
+
+      <button 
+        onclick="closeFacilityModal()" 
+        class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow transition"
+      >
+        Tutup Galeri
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: PORTAL STAF (LOGIN ADMIN & KASIR) -->
+  <!-- ============================================================== -->
+  <div id="staffPortalModal" onclick="if(event.target === this) closeStaffPortal()" style="display: none;" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full border border-pink-200 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col transition-all">
+      
+      <!-- Top Modal Header -->
+      <div class="bg-gradient-to-r from-rose-500 via-pink-600 to-rose-600 px-6 py-4 text-white flex items-center justify-between shadow-md">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl shadow-inner border border-white/30">
+            🔐
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="staffPortalTitle" class="font-heading text-lg sm:text-xl font-bold tracking-tight">Portal Staf Sweet 'n Sum</h3>
+              <span id="staffRoleBadge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white text-rose-700 shadow-xs">Admin</span>
+            </div>
+            <p id="staffPortalSubtitle" class="text-xs text-rose-100 font-medium">Sistem Terintegrasi Khusus Manajemen Cafe & Kasir</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- User info pill (visible when logged in) -->
+          <div id="staffUserHeaderInfo" class="hidden sm:flex items-center gap-2 bg-white/15 px-3 py-1.5 rounded-full border border-white/20 text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="staffHeaderUserName" class="font-bold text-white">Ibu Irene Eka Juliani</span>
+            <button onclick="logoutStaff()" class="ml-1 text-[11px] underline text-rose-100 hover:text-white font-medium cursor-pointer">Keluar</button>
+          </div>
+          <!-- Close Modal Button -->
+          <button onclick="closeStaffPortal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-sm font-bold transition cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Main Body Container -->
+      <div class="p-5 sm:p-6 overflow-y-auto flex-1 bg-stone-50/50">
+
+        <!-- ============================================== -->
+        <!-- VIEW 1: LOGIN FORM (Shown when not logged in) -->
+        <!-- ============================================== -->
+        <div id="staffLoginView" class="max-w-md mx-auto py-4">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-pink-100 text-rose-600 flex items-center justify-center text-3xl mb-3 shadow-inner border border-pink-200">
+              ☕
+            </div>
+            <h4 class="font-heading text-xl sm:text-2xl font-bold text-gray-900">Masuk Akun Staf</h4>
+            <p class="text-xs text-gray-500 mt-1">Silakan masuk dengan akun Admin atau Kasir untuk mengelola cafe.</p>
+          </div>
+
+          <!-- Quick 1-Click Demo Logins -->
+          <div class="bg-pink-50/80 border border-pink-200 rounded-2xl p-4 mb-6">
+            <div class="text-[11px] font-bold text-rose-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <span>⚡</span> 1-Click Akses Demo Cepat:
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button 
+                type="button" 
+                onclick="quickFillLogin('admin')" 
+                class="py-2.5 px-3 rounded-xl bg-white border border-rose-300 hover:bg-rose-50 text-rose-700 text-xs font-bold shadow-xs transition flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer"
+              >
+                <span>👑 Akun Admin</span>
+                <span class="text-[10px] text-gray-500 font-normal">Event & Tambah Menu</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="quickFillLogin('kasir')" 
+                class="py-2.5 px-3 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 text-xs font-bold shadow-xs transition flex flex-col items-center justify-center text-center gap-0.5 cursor-pointer"
+              >
+                <span>💳 Akun Kasir</span>
+                <span class="text-[10px] text-gray-500 font-normal">Pesanan & Transaksi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Login Form -->
+          <form id="staffLoginForm" onsubmit="loginStaff(event)" class="space-y-4 bg-white p-6 rounded-2xl border border-pink-100 shadow-sm">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Peran / Hak Akses</label>
+              <select id="staffRoleSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none bg-stone-50 font-medium">
+                <option value="admin">👑 Admin (Lihat Event & Tambah Menu)</option>
+                <option value="kasir">💳 Kasir (Lihat & Terima Pesanan User)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Username</label>
+              <input 
+                type="text" 
+                id="staffUsername" 
+                placeholder="Masukkan username (admin / kasir)" 
+                required 
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none bg-stone-50"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+              <input 
+                type="password" 
+                id="staffPassword" 
+                placeholder="Masukkan password" 
+                required 
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none bg-stone-50"
+              />
+            </div>
+
+            <div id="staffLoginError" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5 font-medium"></div>
+
+            <button 
+              type="submit" 
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-xs shadow-md shadow-rose-200 transition cursor-pointer"
+            >
+              Masuk ke Portal Staf
+            </button>
+
+            <div class="text-[11px] text-center text-gray-400 pt-1">
+              Kredensial Demo: <span class="font-mono text-gray-600 font-semibold">admin / admin123</span> &bull; <span class="font-mono text-gray-600 font-semibold">kasir / kasir123</span>
+            </div>
+          </form>
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- VIEW 2: ADMIN DASHBOARD (Role: admin)          -->
+        <!-- ============================================== -->
+        <div id="adminDashboardView" class="hidden space-y-5">
+          <!-- Admin Sub-navigation Tabs -->
+          <div class="flex items-center justify-between border-b border-gray-200 pb-3 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <button 
+                id="adminTabBtnEvents" 
+                onclick="switchAdminTab('events')" 
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-xs transition cursor-pointer"
+              >
+                📋 Pendaftar Event Donut
+              </button>
+              <button 
+                id="adminTabBtnAddMenu" 
+                onclick="switchAdminTab('add-menu')" 
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-rose-50 border border-gray-200 transition cursor-pointer"
+              >
+                ➕ Tambah Menu Baru
+              </button>
+              <button 
+                id="adminTabBtnMenuList" 
+                onclick="switchAdminTab('menu-list')" 
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-rose-50 border border-gray-200 transition cursor-pointer"
+              >
+                🍽️ Kelola Menu Katalog
+              </button>
+            </div>
+
+            <!-- Mobile logout button -->
+            <button onclick="logoutStaff()" class="sm:hidden text-xs px-3 py-1.5 rounded-lg bg-gray-200 text-gray-700 font-bold cursor-pointer">
+              Keluar Akun
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: EVENT REGISTRATIONS LIST -->
+          <div id="adminSubtabEvents" class="space-y-4">
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-white p-3.5 rounded-2xl border border-pink-100 shadow-2xs">
+                <div class="text-[10px] uppercase font-bold text-gray-400">Total Pendaftar</div>
+                <div id="adminStatTotalEvents" class="text-xl font-extrabold text-rose-600 mt-0.5">0</div>
+                <div class="text-[10px] text-gray-500">Anak Terdaftar</div>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-pink-100 shadow-2xs">
+                <div class="text-[10px] uppercase font-bold text-gray-400">Terverifikasi</div>
+                <div id="adminStatVerifiedEvents" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+                <div class="text-[10px] text-emerald-600">Sudah Dikonfirmasi</div>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-pink-100 shadow-2xs">
+                <div class="text-[10px] uppercase font-bold text-gray-400">Menunggu Verifikasi</div>
+                <div id="adminStatPendingEvents" class="text-xl font-extrabold text-amber-500 mt-0.5">0</div>
+                <div class="text-[10px] text-amber-600">Perlu Dihubungi</div>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-pink-100 shadow-2xs">
+                <div class="text-[10px] uppercase font-bold text-gray-400">Sisa Kuota Total</div>
+                <div id="adminStatRemainingQuota" class="text-xl font-extrabold text-indigo-600 mt-0.5">40</div>
+                <div class="text-[10px] text-gray-500">Maks. 20 / Sesi</div>
+              </div>
+            </div>
+
+            <!-- Search & Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-gray-100 shadow-2xs">
+              <div class="relative w-full sm:w-72">
+                <input 
+                  type="text" 
+                  id="adminEventSearchInput" 
+                  oninput="renderAdminEvents()" 
+                  placeholder="Cari nama anak / orang tua..." 
+                  class="w-full pl-8 pr-3 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+                />
+                <span class="absolute left-2.5 top-2.5 text-xs text-gray-400">🔍</span>
+              </div>
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <select id="adminEventFilterSession" onchange="renderAdminEvents()" class="px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white focus:outline-none">
+                  <option value="all">Semua Sesi Waktu</option>
+                  <option value="Sesi 1: Pagi (10.00 - 11.30 WIB)">Sesi 1: Pagi (10.00 - 11.30 WIB)</option>
+                  <option value="Sesi 2: Sore (15.30 - 17.00 WIB)">Sesi 2: Sore (15.30 - 17.00 WIB)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Events List Container -->
+            <div id="adminEventsListContainer" class="space-y-3">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: ADD NEW MENU ITEM -->
+          <div id="adminSubtabAddMenu" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              
+              <!-- Form Column -->
+              <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-3xl border border-pink-100 shadow-2xs space-y-4">
+                <div>
+                  <h4 class="font-heading text-lg font-bold text-gray-900">Formulir Tambah Menu Baru</h4>
+                  <p class="text-xs text-gray-500">Menu yang ditambahkan akan langsung terbit di Katalog Menu Sweet 'n Sum.</p>
+                </div>
+
+                <form id="addNewMenuForm" onsubmit="handleAddNewMenu(event)" class="space-y-3.5">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Nama Menu <span class="text-rose-500">*</span></label>
+                    <input 
+                      type="text" 
+                      id="newMenuName" 
+                      placeholder="Contoh: Dimsum Mozzarella Chili Oil" 
+                      required 
+                      oninput="updateMenuPreview()" 
+                      class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-xs font-bold text-gray-700 mb-1">Kategori <span class="text-rose-500">*</span></label>
+                      <select id="newMenuCategory" required onchange="updateMenuPreview()" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none bg-stone-50">
+                        <option value="dimsum">🥟 Dimsum Gurih</option>
+                        <option value="dessert">🧁 Dessert & Pastry</option>
+                        <option value="drinks">🧃 Minuman Segar</option>
+                        <option value="promo">⚡ Paket Promo</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-gray-700 mb-1">Harga (Rupiah) <span class="text-rose-500">*</span></label>
+                      <input 
+                        type="number" 
+                        id="newMenuPrice" 
+                        placeholder="Contoh: 18000" 
+                        min="1000" 
+                        step="500" 
+                        required 
+                        oninput="updateMenuPreview()" 
+                        class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Porsi / Takaran <span class="text-rose-500">*</span></label>
+                    <input 
+                      type="text" 
+                      id="newMenuPortion" 
+                      placeholder="Contoh: 4 Pcs / Porsi, Cup 16oz, 1 Pcs Jumbo" 
+                      required 
+                      oninput="updateMenuPreview()" 
+                      class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Deskripsi Menu <span class="text-rose-500">*</span></label>
+                    <textarea 
+                      id="newMenuDescription" 
+                      rows="2" 
+                      placeholder="Jelaskan kelezatan bahan, tekstur, dan rasa khas menu ini..." 
+                      required 
+                      oninput="updateMenuPreview()" 
+                      class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+                    ></textarea>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Catatan Rasa / Flavor Notes</label>
+                    <input 
+                      type="text" 
+                      id="newMenuFlavor" 
+                      placeholder="Contoh: Renyah gurih, lelehan keju lumer, saus chili oil pedas" 
+                      oninput="updateMenuPreview()" 
+                      class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <!-- Image Presets or Custom URL -->
+                  <div class="space-y-2">
+                    <label class="block text-xs font-bold text-gray-700">Foto Menu</label>
+                    <div class="flex items-center gap-1.5 flex-wrap text-xs">
+                      <span class="text-gray-400 text-[11px]">Preset Foto:</span>
+                      <button type="button" onclick="setNewMenuImagePreset('images/dimsum-mentai.jpg')" class="px-2 py-0.5 rounded-lg bg-pink-50 text-rose-700 hover:bg-pink-100 text-[11px] font-medium border border-pink-200 cursor-pointer">Dimsum Mentai</button>
+                      <button type="button" onclick="setNewMenuImagePreset('images/dimsum-keju.jpg')" class="px-2 py-0.5 rounded-lg bg-pink-50 text-rose-700 hover:bg-pink-100 text-[11px] font-medium border border-pink-200 cursor-pointer">Dimsum Keju</button>
+                      <button type="button" onclick="setNewMenuImagePreset('images/bolen-coklat-keju.jpg')" class="px-2 py-0.5 rounded-lg bg-pink-50 text-rose-700 hover:bg-pink-100 text-[11px] font-medium border border-pink-200 cursor-pointer">Bolen Pisang</button>
+                      <button type="button" onclick="setNewMenuImagePreset('images/donat-kentang.jpg')" class="px-2 py-0.5 rounded-lg bg-pink-50 text-rose-700 hover:bg-pink-100 text-[11px] font-medium border border-pink-200 cursor-pointer">Donat Kentang</button>
+                      <button type="button" onclick="setNewMenuImagePreset('images/es-krim-gabin.jpg')" class="px-2 py-0.5 rounded-lg bg-pink-50 text-rose-700 hover:bg-pink-100 text-[11px] font-medium border border-pink-200 cursor-pointer">Es Krim Gabin</button>
+                      <button type="button" onclick="setNewMenuImagePreset('images/matcha-latte.jpg')" class="px-2 py-0.5 rounded-lg bg-pink-50 text-rose-700 hover:bg-pink-100 text-[11px] font-medium border border-pink-200 cursor-pointer">Matcha Latte</button>
+                    </div>
+                    <input 
+                      type="text" 
+                      id="newMenuImage" 
+                      value="images/dimsum-mentai.jpg" 
+                      placeholder="Masukkan URL foto atau path lokal" 
+                      required 
+                      oninput="updateMenuPreview()" 
+                      class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none bg-stone-50"
+                    />
+                  </div>
+
+                  <!-- Best Seller Checkbox -->
+                  <div class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="newMenuIsBestSeller" onchange="updateMenuPreview()" class="w-4 h-4 text-rose-600 rounded border-gray-300 focus:ring-rose-500 cursor-pointer" />
+                    <label for="newMenuIsBestSeller" class="text-xs font-bold text-gray-700 cursor-pointer">
+                      ⭐ Tandai sebagai Best Seller (Tampil di bagian prioritas atas)
+                    </label>
+                  </div>
+
+                  <button 
+                    type="submit" 
+                    class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-xs shadow-md shadow-rose-200 transition cursor-pointer"
+                  >
+                    🚀 Terbitkan Menu ke Katalog Website
+                  </button>
+                </form>
+              </div>
+
+              <!-- Live Preview Column -->
+              <div class="lg:col-span-5 space-y-3">
+                <div class="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                  👁️ Live Preview Kartu Menu di Website
+                </div>
+                <div id="liveMenuPreviewCard" class="bg-white rounded-3xl border border-pink-200 shadow-md overflow-hidden p-4 space-y-3">
+                  <div class="relative h-44 rounded-2xl overflow-hidden bg-gray-100">
+                    <img id="prevImg" src="images/dimsum-mentai.jpg" alt="Preview" class="w-full h-full object-cover" />
+                    <span id="prevBadge" class="hidden absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-md">⭐ BEST SELLER</span>
+                    <span id="prevPortion" class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-gray-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">4 Pcs / Porsi</span>
+                    <div id="prevFlavor" class="absolute bottom-2 left-2 right-2 bg-black/60 backdrop-blur-xs text-white text-[10px] px-2.5 py-1 rounded-xl truncate">
+                      Catatan rasa lezat khas menu
+                    </div>
+                  </div>
+                  <div>
+                    <h5 id="prevName" class="font-heading text-base font-bold text-gray-900">Nama Menu Baru</h5>
+                    <p id="prevDesc" class="text-xs text-gray-500 line-clamp-2 mt-1">Deskripsi lezat menu baru Anda akan tampil di sini.</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+                    <div id="prevPrice" class="font-heading text-base font-extrabold text-rose-600">Rp 18.000</div>
+                    <div class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-xs">
+                      + Tambah ke Keranjang
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: MANAGE MENU LIST -->
+          <div id="adminSubtabMenuList" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-heading text-base font-bold text-gray-900">Daftar Seluruh Menu Aktif</h4>
+                <p class="text-xs text-gray-500">Menu bawaan cafe dan menu kustom yang ditambahkan Admin.</p>
+              </div>
+              <button onclick="switchAdminTab('add-menu')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition cursor-pointer">
+                + Tambah Menu Baru
+              </button>
+            </div>
+            <div id="adminMenuCatalogList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ============================================== -->
+        <!-- VIEW 3: KASIR DASHBOARD (Role: kasir)          -->
+        <!-- ============================================== -->
+        <div id="kasirDashboardView" class="hidden space-y-5">
+          <!-- Kasir Stats Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-2xl">
+              <div class="text-[10px] font-bold text-amber-700 uppercase">⏳ Menunggu Kasir</div>
+              <div id="kasirStatPending" class="text-2xl font-extrabold text-amber-800 mt-0.5">0</div>
+              <div class="text-[10px] text-amber-600">Perlu Diterima</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 p-3.5 rounded-2xl">
+              <div class="text-[10px] font-bold text-blue-700 uppercase">🍳 Sedang Diproses</div>
+              <div id="kasirStatProcessing" class="text-2xl font-extrabold text-blue-800 mt-0.5">0</div>
+              <div class="text-[10px] text-blue-600">Sedang Disiapkan Dapur</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl">
+              <div class="text-[10px] font-bold text-emerald-700 uppercase">✅ Pesanan Selesai</div>
+              <div id="kasirStatCompleted" class="text-2xl font-extrabold text-emerald-800 mt-0.5">0</div>
+              <div class="text-[10px] text-emerald-600">Lunas & Disajikan</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-2xl">
+              <div class="text-[10px] font-bold text-rose-700 uppercase">💰 Total Omzet Masuk</div>
+              <div id="kasirStatRevenue" class="text-lg font-extrabold text-rose-800 mt-0.5">Rp 0</div>
+              <div class="text-[10px] text-rose-600">Hari Ini</div>
+            </div>
+          </div>
+
+          <!-- Filter & Controls -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-gray-100 shadow-2xs">
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+              <button onclick="setKasirOrderFilter('all')" id="kasirFilterBtn_all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-xs transition cursor-pointer">
+                Semua (<span id="countFilterAll">0</span>)
+              </button>
+              <button onclick="setKasirOrderFilter('menunggu')" id="kasirFilterBtn_menunggu" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-amber-50 border border-gray-200 transition cursor-pointer">
+                ⏳ Menunggu (<span id="countFilterMenunggu">0</span>)
+              </button>
+              <button onclick="setKasirOrderFilter('diproses')" id="kasirFilterBtn_diproses" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-blue-50 border border-gray-200 transition cursor-pointer">
+                🍳 Diproses (<span id="countFilterDiproses">0</span>)
+              </button>
+              <button onclick="setKasirOrderFilter('selesai')" id="kasirFilterBtn_selesai" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-emerald-50 border border-gray-200 transition cursor-pointer">
+                ✅ Selesai (<span id="countFilterSelesai">0</span>)
+              </button>
+            </div>
+
+            <!-- Search by Name or Order ID -->
+            <div class="relative w-full sm:w-64">
+              <input 
+                type="text" 
+                id="kasirOrderSearchInput" 
+                oninput="renderKasirOrders()" 
+                placeholder="Cari No. Order / Pelanggan..." 
+                class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"
+              />
+              <span class="absolute left-2.5 top-2 text-xs text-gray-400">🔍</span>
+            </div>
+          </div>
+
+          <!-- Orders Queue List -->
+          <div id="kasirOrdersListContainer" class="space-y-3">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Inline Fail-Safe Staff Portal Controller -->
+  <script>
+    window.openStaffPortal = function() {
+      const modal = document.getElementById('staffPortalModal');
+      if (modal) {
+        modal.style.display = 'flex';
+      }
+      if (typeof window.initStaffPortalViews === 'function') {
+        window.initStaffPortalViews();
+      }
+    };
+    window.closeStaffPortal = function() {
+      const modal = document.getElementById('staffPortalModal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    };
+  </script>
+
+  <!-- Application Logic -->
+  <script src="app.js?v=20261209_sec"></script>
+</body>
+</html>
